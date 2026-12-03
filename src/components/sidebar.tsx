@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
+  Bone,
   ClipboardList,
   Coins,
   Dices,
@@ -32,6 +33,7 @@ const PLAYER_NAV: NavItem[] = [
   { href: "/rolls", label: "Rolls", icon: Dices },
   { href: "/sessions", label: "Sessions", icon: ScrollText },
   { href: "/maps", label: "Maps", icon: Map },
+  { href: "/three-bones", label: "Three Bones", icon: Bone },
 ];
 
 const DM_NAV: NavItem[] = [
@@ -44,6 +46,7 @@ const DM_NAV: NavItem[] = [
   { href: "/rolls", label: "Rolls", icon: Dices },
   { href: "/sessions", label: "Sessions", icon: ScrollText },
   { href: "/maps", label: "Maps", icon: Map },
+  { href: "/three-bones", label: "Three Bones", icon: Bone },
 ];
 
 export function Sidebar({

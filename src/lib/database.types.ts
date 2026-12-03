@@ -299,6 +299,49 @@ export type Database = {
         };
         Relationships: [];
       };
+      three_bones_games: {
+        Row: {
+          coin: string;
+          created_at: string;
+          created_by: string;
+          decided_count: number;
+          finished_at: string | null;
+          id: string;
+          outcome: string | null;
+          pot: number;
+          seat_count: number;
+          status: string;
+          updated_at: string;
+          winner_name: string | null;
+          winner_seat_id: string | null;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
+      three_bones_seats: {
+        Row: {
+          character_id: string | null;
+          character_name: string;
+          decided_at: string | null;
+          decision: string | null;
+          dice: number[];
+          game_id: string;
+          id: string;
+          joined_at: string;
+          paid: number;
+          payout: number;
+          player_id: string;
+          player_name: string;
+          previous_face: number | null;
+          rerolled_index: number | null;
+          revealed: boolean;
+          rolloff: number[];
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
       rolls: {
         Row: {
           constant: number;
@@ -537,6 +580,48 @@ export type Database = {
         Args: { p_character: string; p_skill: string };
         Returns: undefined;
       };
+      three_bones_cancel: {
+        Args: { p_game: string };
+        Returns: undefined;
+      };
+      three_bones_close: {
+        Args: { p_game: string };
+        Returns: undefined;
+      };
+      three_bones_decide: {
+        Args: { p_game: string; p_stay: boolean };
+        Returns: undefined;
+      };
+      three_bones_join: {
+        Args: { p_character: string; p_game: string };
+        Returns: undefined;
+      };
+      three_bones_reroll: {
+        Args: { p_die: number; p_game: string };
+        Returns: undefined;
+      };
+      three_bones_start: {
+        Args: { p_coin?: string };
+        Returns: string;
+      };
+      three_bones_table: {
+        Args: { p_game: string };
+        Returns: {
+          character_name: string;
+          decision: string | null;
+          decision_public: boolean;
+          dice_public: boolean;
+          dice: number[] | null;
+          has_decided: boolean;
+          is_mine: boolean;
+          payout: number;
+          player_name: string;
+          previous_face: number | null;
+          rerolled_index: number | null;
+          rolloff: number[];
+          seat_id: string;
+        }[];
+      };
       unlock_skill: {
         Args: { p_character: string; p_skill: string };
         Returns: undefined;
@@ -565,3 +650,7 @@ export type SessionNoteRow =
   Database["public"]["Tables"]["session_notes"]["Row"];
 export type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 export type RollRow = Database["public"]["Tables"]["rolls"]["Row"];
+export type ThreeBonesGameRow =
+  Database["public"]["Tables"]["three_bones_games"]["Row"];
+export type ThreeBonesSeatView =
+  Database["public"]["Functions"]["three_bones_table"]["Returns"][number];

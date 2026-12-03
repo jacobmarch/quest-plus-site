@@ -8,7 +8,7 @@ It is a campaign manager, not a live virtual tabletop. Recap **Sessions** are ma
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** + **shadcn/ui** (Radix) + **lucide-react** + **sonner** toasts
-- **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) for Auth, Postgres, RLS, and Realtime (Rolls only)
+- **Supabase** (`@supabase/ssr`, `@supabase/supabase-js`) for Auth, Postgres, RLS, and Realtime (Rolls and Three Bones)
 - **Vitest** for unit tests (`src/**/*.test.ts`)
 - Skill trees are custom SVG/layout in `SkillTreeView` / `TreeEditor`, not React Flow
 
@@ -47,7 +47,7 @@ flowchart LR
 - Inventory quantity and transfers go through RPCs
 - Hidden item effects are stripped on read via `list_inventory` / `list_visible_inventory`
 
-**Realtime.** Only `public.rolls` is in the `supabase_realtime` publication. [`RollAlerts`](../src/components/roll-alerts.tsx) subscribes to inserts. RLS on SELECT applies to the payload: a Player never receives another Player’s Private Roll. The stored row is the source of truth; a failed subscribe does not block a successful insert.
+**Realtime.** `public.rolls` and `public.three_bones_games` are in the `supabase_realtime` publication (see [three-bones.md](three-bones.md) for the latter). [`RollAlerts`](../src/components/roll-alerts.tsx) subscribes to inserts. RLS on SELECT applies to the payload: a Player never receives another Player’s Private Roll. The stored row is the source of truth; a failed subscribe does not block a successful insert.
 
 ## Layouts and chrome
 

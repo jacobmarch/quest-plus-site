@@ -37,3 +37,7 @@ _Avoid_: chat, session (this is not a live table or a recap note)
 **Hidden ability**:
 An ability the DM keeps off a character's skill tree, together with every ability that leads from it, until the DM reveals it to that character. Revealing is per character; learned abilities always stay visible.
 _Avoid_: secret skill, locked (locked means prerequisites are unmet)
+
+**Three Bones**:
+A casino dice game the DM opens from the Three Bones tab and Players join with one of their characters. Each seat antes one coin from that character's coin purse, rolls 3d6 under the cup, may reroll one die once, then folds or stays (one more coin). A Player sees only their own cup until the showdown; the DM sees every cup unless they switch on "hide statuses".
+_Avoid_: poker, gamble (as a noun)
