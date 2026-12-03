@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/sidebar";
 import { RollAlerts } from "@/components/roll-alerts";
+import { ThreeBonesAlerts } from "@/components/three-bones-alerts";
 import { getSessionContext } from "@/lib/auth";
 
 export default async function AppLayout({
@@ -16,6 +17,7 @@ export default async function AppLayout({
   return (
     <div className="flex min-h-svh">
       <RollAlerts userId={session.user.id} />
+      <ThreeBonesAlerts userId={session.user.id} isDm={session.isDm} />
       <Sidebar
         userId={session.user.id}
         displayName={session.profile.display_name}

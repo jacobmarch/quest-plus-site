@@ -41,6 +41,7 @@ Root layout of what lives where. Agent skills under `.agents/` are not documente
 | `(app)/rolls/page.tsx` | Roll log |
 | `(app)/sessions/page.tsx` | Session list |
 | `(app)/sessions/[id]/page.tsx` | Session note |
+| `(app)/three-bones/page.tsx` | Three Bones casino game (DM and Player) |
 
 ## `src/lib`
 
@@ -54,6 +55,7 @@ Root layout of what lives where. Agent skills under `.agents/` are not documente
 | `items.ts` | Effect parse/sanitize, visibility, summaries |
 | `rolls.ts` | Expression parse, client RNG, visibility helper |
 | `rolls.test.ts` | Rolls contract tests |
+| `three-bones.ts` | Three Bones stakes, totals, DM hide-statuses masking |
 | `roll-toast.ts` | Shared toast copy for alerts and local confirm |
 | `audit.ts` | Diff `before_data` / `after_data` for Game Events UI |
 | `utils.ts` | `cn()` class merge |
@@ -68,6 +70,8 @@ Feature components (not the `ui/` primitives):
 | `roll-trigger.tsx` | Preset dice, custom expression, Public/Private |
 | `roll-alerts.tsx` | Realtime INSERT subscription |
 | `roll-log.tsx` | Roll history list |
+| `three-bones-table.tsx` | Three Bones DM and Player views |
+| `three-bones-alerts.tsx` | Realtime refresh and "table open" toast |
 | `character-sheet.tsx` | Tabs: overview, skills, inventory |
 | `create-character-dialog.tsx` | Create PC or enemy |
 | `coin-purse.tsx` | Gold / silver / bronze fields |

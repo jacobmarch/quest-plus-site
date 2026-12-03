@@ -12,6 +12,7 @@ import {
   sanitizeEffects,
 } from "@/lib/items";
 import { MAP_BUCKET, validateMapName, validMapStoragePath } from "@/lib/maps";
+import { isThreeBonesCoin } from "@/lib/three-bones";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -752,6 +753,109 @@ export async function deleteSessionNote(id: string): Promise<ActionResult> {
       .eq("id", id);
     if (error) throw new Error(error.message);
     revalidatePath("/sessions");
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+// ---------------------------------------------------------------- three bones
+
+function revalidateThreeBones() {
+  revalidatePath("/three-bones");
+}
+
+export async function startThreeBones(coin: string): Promise<ActionResult> {
+  try {
+    await requireDm();
+    if (!isThreeBonesCoin(coin)) throw new Error("Pick gold, silver or bronze.");
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_start", { p_coin: coin });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+export async function joinThreeBones(
+  gameId: string,
+  characterId: string,
+): Promise<ActionResult> {
+  try {
+    await requireSession();
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_join", {
+      p_game: gameId,
+      p_character: characterId,
+    });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+export async function rerollThreeBonesDie(
+  gameId: string,
+  die: number,
+): Promise<ActionResult> {
+  try {
+    await requireSession();
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_reroll", {
+      p_game: gameId,
+      p_die: die,
+    });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+export async function decideThreeBones(
+  gameId: string,
+  stay: boolean,
+): Promise<ActionResult> {
+  try {
+    await requireSession();
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_decide", {
+      p_game: gameId,
+      p_stay: stay,
+    });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+export async function closeThreeBones(gameId: string): Promise<ActionResult> {
+  try {
+    await requireDm();
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_close", { p_game: gameId });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
+    return { ok: true };
+  } catch (err) {
+    return toError(err);
+  }
+}
+
+export async function cancelThreeBones(gameId: string): Promise<ActionResult> {
+  try {
+    await requireDm();
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("three_bones_cancel", { p_game: gameId });
+    if (error) throw new Error(error.message);
+    revalidateThreeBones();
     return { ok: true };
   } catch (err) {
     return toError(err);
